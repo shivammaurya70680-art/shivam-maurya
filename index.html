@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Slideshow -->
+    <div class="slideshow-container">
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Login Page -->
+    <div class="auth-container" id="loginPage">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>📚 Library Portal</h1>
+                <p>Welcome Back! Please login to continue</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email or Username</label>
+                    <input type="text" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div class="auth-container" id="registerPage" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>📚 Create Account</h1>
+                <p>Join our library community today</p>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="Enter your phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="regAddress" placeholder="Enter your address" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" id="showLogin">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="main-container" id="mainDashboard" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <h1>📚 Library Management System</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                    <a href="#books" class="nav-link" data-section="books">Books</a>
+                    <a href="#mybooks" class="nav-link" data-section="mybooks">My Books</a>
+                    <a href="#top-authors" class="nav-link" data-section="topAuthors">Top Authors</a>
+                    <a href="#profile" class="nav-link" data-section="profile">Profile</a>
+                </nav>
+                <div class="user-section">
+                    <span class="user-name" id="userName">User</span>
+                    <button class="btn btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section class="section active" id="dashboard">
+            <div class="container">
+                <h2 class="section-title">Dashboard Overview</h2>
+                
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <h3 id="totalBooks">0</h3>
+                        <p>Total Books</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <h3 id="availableBooks">0</h3>
+                        <p>Available</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📖</div>
+                        <h3 id="myIssuedBooks">0</h3>
+                        <p>My Issued Books</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <h3 id="totalMembers">0</h3>
+                        <p>Members</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section class="section" id="books">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Book Collection</h2>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search books...">
+                            <button class="btn btn-secondary" id="searchBtn">Search</button>
+                        </div>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="Technology">Technology</option>
+                            <option value="History">History</option>
+                            <option value="Biography">Biography</option>
+                        </select>
+                        <button class="btn btn-primary" id="addBookBtn">+ Add Book</button>
+                    </div>
+                </div>
+                <div class="books-grid" id="booksGrid"></div>
+            </div>
+        </section>
+
+        <!-- My Books Section -->
+        <section class="section" id="mybooks">
+            <div class="container">
+                <h2 class="section-title">My Issued Books</h2>
+                <div class="my-books-list" id="myBooksList"></div>
+            </div>
+        </section>
+
+        <!-- Top Authors Section -->
+        <section class="section" id="topAuthors">
+            <div class="container">
+                <h2 class="section-title">Top 10 Authors & Their Books</h2>
+                <div class="authors-grid" id="authorsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="section" id="profile">
+            <div class="container">
+                <h2 class="section-title">My Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info" id="profileInfo"></div>
+                    <button class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal" id="addBookModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Book</h2>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text" id="bookISBN" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="bookCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Biography">Biography</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Publisher</label>
+                    <input type="text" id="bookPublisher" required>
+                </div>
+                <div class="form-group">
+                    <label>Publication Year</label>
+                    <input type="number" id="bookYear" min="1800" max="2026" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="bookQuantity" min="1" value="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div class="modal" id="bookDetailsModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="bookDetailsContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
